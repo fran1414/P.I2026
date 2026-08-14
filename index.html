@@ -1,0 +1,1548 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caminhos para uma Escola Inclusiva - Padlet Interativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Paleta Oficial do Usuário */
+    --c-blue: #003B8C;
+    --c-green: #008C11;
+    --c-darkred: #8C0200;
+    --c-red: #FF2500;
+    --c-yellow: #FFE000;
+    
+    /* Variáveis Suaves para Fundos */
+    --bg-cream: #FFFDF5;
+    --bg-yellow-light: #FFF9D2;
+    --bg-blue-light: #EBF3FF;
+    --bg-green-light: #E8F8EA;
+    --bg-red-light: #FFE8E5;
+    
+    --text-dark: #1E252B;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    
+    --shadow-fun: 0 8px 0px rgba(0,0,0,0.12), 0 15px 25px -5px rgba(0,0,0,0.08);
+    --shadow-card: 0 10px 25px -5px rgba(0,0,0,0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .brand-text {
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.5px;
+    margin-top: 0;
+  }
+
+  /* Accessibility focus */
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 4px solid var(--c-yellow);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 70px 0;
+    position: relative;
+  }
+
+  /* TOPBAR / HEADER */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 4px solid var(--c-yellow);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--c-blue);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .brand-badge {
+    background: var(--c-red);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: 'Fredoka', sans-serif;
+    text-transform: uppercase;
+  }
+
+  nav.mainnav {
+    display: flex;
+    gap: 12px;
+  }
+  nav.mainnav a {
+    text-decoration: none;
+    color: var(--c-blue);
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+  }
+  nav.mainnav a:hover {
+    background: var(--c-yellow);
+    color: var(--c-darkred);
+    transform: translateY(-2px);
+  }
+
+  .navtoggle {
+    display: none;
+    background: var(--c-blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 850px) {
+    nav.mainnav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--c-yellow);
+      display: none;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    nav.mainnav.open { display: flex; }
+    .navtoggle { display: block; }
+  }
+
+  /* HERO SECTION */
+  .hero {
+    background: linear-gradient(135deg, var(--bg-yellow-light) 0%, var(--bg-blue-light) 100%);
+    padding: 60px 0 80px;
+    border-bottom: 6px dashed var(--c-blue);
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--c-green);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 0 var(--c-darkred);
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
+    color: var(--c-blue);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 span.hl {
+    color: var(--c-red);
+    background: #fff;
+    padding: 0 10px;
+    border-radius: 12px;
+    display: inline-block;
+    transform: rotate(-1deg);
+    box-shadow: 3px 3px 0 var(--c-darkred);
+  }
+  .hero-p {
+    font-size: 1.15rem;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    font-weight: 600;
+  }
+  .btn-primary {
+    background: var(--c-red);
+    color: white;
+    box-shadow: 0 6px 0 var(--c-darkred);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--c-darkred);
+  }
+  .btn-secondary {
+    background: var(--c-yellow);
+    color: var(--c-blue);
+    box-shadow: 0 6px 0 #D4B800;
+  }
+  .btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #D4B800;
+  }
+
+  /* INTERACTIVE AVATAR / HERO ART */
+  .hero-card-art {
+    background: white;
+    border: 4px solid var(--c-blue);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow-fun);
+    transform: rotate(2deg);
+    overflow: hidden;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+    border: 3px solid var(--c-blue);
+    background: #f3f3f3;
+  }
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+
+  /* SECTION: O QUE É (CARDS INTERATIVOS) */
+  .intro-section {
+    background: white;
+  }
+  .sec-title {
+    text-align: center;
+    margin-bottom: 45px;
+  }
+  .sec-title h2 {
+    font-size: 2.3rem;
+    color: var(--c-blue);
+    display: inline-block;
+    position: relative;
+  }
+  .sec-title h2::after {
+    content: '';
+    display: block;
+    height: 8px;
+    background: var(--c-yellow);
+    border-radius: 4px;
+    margin-top: -6px;
+  }
+  .sec-title p {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 600;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .pillar-card {
+    border-radius: var(--radius-md);
+    padding: 28px 24px;
+    border: 3.5px solid var(--c-blue);
+    box-shadow: var(--shadow-fun);
+    transition: transform 0.2s ease;
+    position: relative;
+    cursor: pointer;
+  }
+  .pillar-card:hover {
+    transform: translateY(-6px) scale(1.02);
+  }
+  .pillar-card.p-blue { background: var(--bg-blue-light); border-color: var(--c-blue); }
+  .pillar-card.p-green { background: var(--bg-green-light); border-color: var(--c-green); }
+  .pillar-card.p-red { background: var(--bg-red-light); border-color: var(--c-red); }
+
+  .pillar-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+  .pillar-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+  }
+  .pillar-card.p-blue h3 { color: var(--c-blue); }
+  .pillar-card.p-green h3 { color: var(--c-green); }
+  .pillar-card.p-red h3 { color: var(--c-darkred); }
+  
+  .badge-click {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: white;
+    border: 2px solid currentColor;
+  }
+
+  /* SECTION: LINHA DO TEMPO GAMEFICADA */
+  .timeline-section {
+    background: var(--bg-yellow-light);
+    border-top: 5px solid var(--c-yellow);
+    border-bottom: 5px solid var(--c-yellow);
+  }
+  .timeline-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+  }
+  .t-step-btn {
+    background: white;
+    border: 3px solid var(--c-blue);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--c-blue);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 0 var(--c-blue);
+  }
+  .t-step-btn:hover, .t-step-btn.active {
+    background: var(--c-red);
+    color: white;
+    border-color: var(--c-darkred);
+    box-shadow: 0 4px 0 var(--c-darkred);
+    transform: translateY(-2px);
+  }
+
+  .timeline-display {
+    background: white;
+    border: 4px solid var(--c-blue);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-fun);
+    min-height: 240px;
+    position: relative;
+  }
+  .time-stage-content {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+  }
+  .time-stage-content.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .stage-badge {
+    font-family: 'Fredoka', sans-serif;
+    padding: 8px 18px;
+    border-radius: 20px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .stage-header h3 {
+    font-size: 1.8rem;
+    color: var(--c-blue);
+    margin: 0;
+  }
+  .stage-body p {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.7;
+  }
+  .stage-fun-fact {
+    background: var(--bg-blue-light);
+    border-left: 6px solid var(--c-blue);
+    padding: 14px 18px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 20px;
+    font-weight: 700;
+    color: var(--c-blue);
+  }
+
+  /* SECTION: LEIS & CONQUISTAS CAROUSEL */
+  .leis-section {
+    background: white;
+  }
+  .laws-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .law-card {
+    background: var(--bg-cream);
+    border: 3px solid var(--c-blue);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    position: relative;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease;
+  }
+  .law-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--c-green);
+  }
+  .law-year-tag {
+    background: var(--c-green);
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 10px;
+    box-shadow: 2px 2px 0 var(--c-blue);
+  }
+  .law-card h4 {
+    font-size: 1.15rem;
+    color: var(--c-blue);
+    margin-bottom: 8px;
+  }
+  .law-card p {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0;
+  }
+
+  /* SECTION: STATS (IMPACTO EM NÚMEROS) */
+  .stats-section {
+    background: var(--c-blue);
+    color: white;
+  }
+  .stats-section .sec-title h2 { color: white; }
+  .stats-section .sec-title p { color: var(--bg-blue-light); }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.1);
+    border: 3px solid var(--c-yellow);
+    border-radius: var(--radius-md);
+    padding: 28px 20px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+  }
+  .stat-number {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 3.2rem;
+    color: var(--c-yellow);
+    line-height: 1;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 var(--c-darkred);
+  }
+  .stat-box p {
+    font-size: 1.05rem;
+    margin: 0;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* SECTION: PERGUNTAS QUE TODO MUNDO SE FAZ (FAQ REVOLUCIONADO) */
+  .faq-section {
+    background: var(--bg-green-light);
+    border-top: 5px solid var(--c-green);
+    border-bottom: 5px solid var(--c-green);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+  }
+  .faq-card {
+    background: white;
+    border: 3.5px solid var(--c-blue);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 0 var(--c-blue);
+    position: relative;
+    user-select: none;
+  }
+  .faq-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--c-blue);
+  }
+  .faq-question {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    color: var(--c-darkred);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .faq-icon-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--c-yellow);
+    color: var(--c-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+  .faq-card.active .faq-icon-btn {
+    transform: rotate(45deg);
+    background: var(--c-red);
+    color: white;
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, margin-top 0.35s ease;
+    color: #333;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .faq-card.active .faq-answer {
+    max-height: 250px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px dashed #ddd;
+  }
+
+  /* SECTION: MURAL DE REFLEXÕES (PADLET INTERATIVO MODERNO) */
+  .mural-section {
+    background: white;
+  }
+  .mural-container {
+    background: var(--bg-yellow-light);
+    border: 4px dashed var(--c-darkred);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    position: relative;
+  }
+  .mural-form {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .mural-form input[type="text"] {
+    flex: 1;
+    min-width: 260px;
+    padding: 16px 20px;
+    border-radius: 30px;
+    border: 3px solid var(--c-blue);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .mural-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--c-red);
+  }
+  
+  .color-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 6px 16px;
+    border-radius: 30px;
+    border: 3px solid var(--c-blue);
+  }
+  .color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s ease;
+  }
+  .color-dot.selected {
+    transform: scale(1.25);
+    border-color: var(--c-blue);
+  }
+
+  .postits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .postit {
+    padding: 20px;
+    border-radius: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+    position: relative;
+    transform: rotate(var(--r, -1deg));
+    transition: transform 0.2s ease;
+    word-break: break-word;
+  }
+  .postit:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+  }
+  .postit-tag {
+    font-size: 0.75rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+
+  /* MODAL PARA DETALHES */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    padding: 20px;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-box {
+    background: white;
+    border: 5px solid var(--c-blue);
+    border-radius: var(--radius-lg);
+    max-width: 550px;
+    width: 100%;
+    padding: 32px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.25s ease;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-overlay.open .modal-box {
+    transform: translateY(0);
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--c-red);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--c-blue);
+    color: white;
+    padding: 40px 0 24px;
+    border-top: 6px solid var(--c-yellow);
+    font-size: 0.95rem;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  footer h4 { color: var(--c-yellow); margin-bottom: 8px; }
+  footer p { color: var(--bg-blue-light); margin: 0; max-width: 500px; }
+
+  /* ESTILOS DO QUIZ */
+  .quiz-section {
+    background: var(--bg-blue-light);
+    border-top: 5px solid var(--c-blue);
+    border-bottom: 5px solid var(--c-blue);
+    padding: 70px 0;
+  }
+  .quiz-card {
+    background: white;
+    border: 4px solid var(--c-blue);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-fun);
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .quiz-progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #e0e0e0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 2px solid var(--c-blue);
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--c-green);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-family: 'Fredoka', sans-serif;
+  }
+  .quiz-step-tag {
+    background: var(--c-yellow);
+    color: var(--c-blue);
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .quiz-score-live {
+    font-size: 1.05rem;
+    color: var(--c-blue);
+  }
+  .quiz-question-title {
+    font-size: 1.45rem;
+    color: var(--c-blue);
+    margin-bottom: 24px;
+    line-height: 1.35;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .quiz-option {
+    background: var(--bg-cream);
+    border: 3px solid var(--c-blue);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 0 var(--c-blue);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .quiz-option:hover:not(.disabled) {
+    transform: translateY(-2px);
+    background: var(--bg-yellow-light);
+    border-color: var(--c-darkred);
+    box-shadow: 0 6px 0 var(--c-darkred);
+  }
+  .quiz-option.correct {
+    background: #D4EDDA !important;
+    border-color: var(--c-green) !important;
+    color: #155724 !important;
+    box-shadow: 0 4px 0 var(--c-green) !important;
+  }
+  .quiz-option.incorrect {
+    background: #F8D7DA !important;
+    border-color: var(--c-red) !important;
+    color: #721C24 !important;
+    box-shadow: 0 4px 0 var(--c-darkred) !important;
+  }
+  .quiz-option.disabled {
+    cursor: default;
+    opacity: 0.85;
+  }
+  .quiz-feedback {
+    display: none;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 24px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.success {
+    background: var(--bg-green-light);
+    border: 3px solid var(--c-green);
+    color: var(--c-green);
+  }
+  .quiz-feedback.error {
+    background: var(--bg-red-light);
+    border: 3px solid var(--c-red);
+    color: var(--c-darkred);
+  }
+  .quiz-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .quiz-results {
+    text-align: center;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .quiz-results.show { display: block; }
+  .quiz-results-icon {
+    font-size: 4rem;
+    margin-bottom: 12px;
+  }
+  .quiz-results h3 {
+    font-size: 2rem;
+    color: var(--c-blue);
+    margin-bottom: 10px;
+  }
+  .quiz-score-badge {
+    display: inline-block;
+    background: var(--c-yellow);
+    color: var(--c-blue);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.8rem;
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: 3px solid var(--c-blue);
+    box-shadow: 0 5px 0 var(--c-blue);
+    margin: 16px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR / NAV -->
+<header class="topbar">
+  <div class="wrap">
+    <a href="#topo" class="brand">
+      <span style="font-size: 1.8rem;">🧩</span>
+      <span>Escola Inclusiva</span>
+      <span class="brand-badge">Projeto Integrador</span>
+    </a>
+    <button class="navtoggle" id="navToggle" aria-label="Abrir Menu">☰ Menu</button>
+    <nav class="mainnav" id="mainNav">
+      <a href="#o-que-e">O que é?</a>
+      <a href="#historia">Linha do Tempo</a>
+      <a href="#leis">As Leis</a>
+      <a href="#numeros">Números</a>
+      <a href="#quiz">Quiz Desafio</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#mural">Mural</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-badge">🌟 Vamos Aprender Juntos!</span>
+          <h1>Caminhos para uma <span class="hl">Escola Inclusiva</span></h1>
+          <p class="hero-p">
+            Você sabia que a escola perfeita é aquela onde todo mundo pode estudar junto, brincar junto e aprender do seu próprio jeito? Venha explorar essa aventura interativa!
+          </p>
+          <div class="hero-btns">
+            <a href="#historia" class="btn btn-primary">🚀 Iniciar Viagem Histórica</a>
+            <a href="#faq" class="btn btn-secondary">❓ Ver Perguntas Frequentes</a>
+          </div>
+        </div>
+        
+        <div class="hero-card-art" aria-label="Imagem inicial da página">
+          <img
+            class="hero-photo"
+            src="https://jornalportaldoparana.com.br/hf-conteudo/uploads/posts/2023/11/1437_prem-comm-therapeutic-3-min-scaled-jpg.jpg"
+            alt="Criança sorrindo com as mãos coloridas"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE É EDUCAÇÃO INCLUSIVA -->
+  <section class="intro-section" id="o-que-e">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>O que é a Educação Inclusiva?</h2>
+        <p>Clique nos cards coloridos para descobrir os conceitos fundamentais de forma simples!</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card p-blue" onclick="openModal('Pai da Inclusão: Todos Juntos!', 'Educação inclusiva significa que TODOS os estudantes — com ou sem deficiência, autismo ou altas habilidades — aprendem na MESMA sala de aula regular. A escola ajusta as atividades para o aluno, e nunca o contrário!')">
+          <div class="pillar-icon">🏫</div>
+          <h3>Todos na Mesma Sala</h3>
+          <p>Não é criar uma sala separada. É acolher todo mundo junto no mesmo ambiente de aprendizado!</p>
+          <span class="badge-click" style="color: var(--c-blue);">Clique para Saber +</span>
+        </div>
+
+        <div class="pillar-card p-green" onclick="openModal('Mais do que se matricular!', 'Garantir a vaga na escola é só o primeiro passo. A inclusão de verdade exige professores preparados, rampas de acesso, material em Braille, intérpretes de Libras e muito carinho!')">
+          <div class="pillar-icon">🤝</div>
+          <h3>Apoio de Verdade</h3>
+          <p>A inclusão exige materiais adaptados, rampas, professores capacitados e o suporte de toda a escola.</p>
+          <span class="badge-click" style="color: var(--c-green);">Clique para Saber +</span>
+        </div>
+
+        <div class="pillar-card p-red" onclick="openModal('É um Direito, não um Favor!', 'Ninguém está fazendo um favor ao matricular um estudante com deficiência. Estudar é um direito humano básico garantido por lei em nosso país!')">
+          <div class="pillar-icon">⚖️</div>
+          <h3>Direito Garantido</h3>
+          <p>Não é um favor nem uma caridade. É um direito de cada criança e jovem protegido por leis fortes no Brasil.</p>
+          <span class="badge-click" style="color: var(--c-darkred);">Clique para Saber +</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINHA DO TEMPO GAMEFICADA -->
+  <section class="timeline-section" id="historia">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>🕹️ Trilha Histórica: A Evolução da Escola</h2>
+        <p>Clique nos botões das fases abaixo para viajar no tempo e ver como as coisas mudaram!</p>
+      </div>
+
+      <div class="timeline-nav">
+        <button class="t-step-btn active" onclick="showStage('stage1', this)">1. Exclusão (Passado Distante)</button>
+        <button class="t-step-btn" onclick="showStage('stage2', this)">2. Segregação (Séc. XIX)</button>
+        <button class="t-step-btn" onclick="showStage('stage3', this)">3. Integração (1970 - 1990)</button>
+        <button class="t-step-btn" onclick="showStage('stage4', this)">4. Inclusão (Dias de Hoje)</button>
+      </div>
+
+      <div class="timeline-display">
+        <!-- FASE 1 -->
+        <div id="stage1" class="time-stage-content active">
+          <div class="stage-header">
+            <span class="stage-badge" style="background: var(--c-darkred);">Fase 1</span>
+            <h3>Exclusão Total</h3>
+          </div>
+          <div class="stage-body">
+            <p>Antigamente, em um passado muito distante, as pessoas com deficiência nem sequer tinham o direito de ir para a escola. Elas ficavam isoladas em casa, escondidas da sociedade e totalmente sem acesso à educação.</p>
+            <div class="stage-fun-fact">
+              💡 Mudança: Apenas com a chegada de ideias de solidariedade e direitos humanos é que as pessoas começaram a perceber que todos mereciam atenção.
+            </div>
+          </div>
+        </div>
+
+        <!-- FASE 2 -->
+        <div id="stage2" class="time-stage-content">
+          <div class="stage-header">
+            <span class="stage-badge" style="background: var(--c-red);">Fase 2</span>
+            <h3>Segregação (Escolas Separadas)</h3>
+          </div>
+          <div class="stage-body">
+            <p>No século XIX, surgiram as primeiras escolas especiais. As crianças com deficiência finalmente podiam estudar, mas apenas em lugares separados, longe de outras crianças e de suas famílias.</p>
+            <div class="stage-fun-fact">
+              🇧🇷 No Brasil: Um exemplo foi o Imperial Instituto dos Meninos Cegos em 1854 (hoje Instituto Benjamin Constant), que deu os primeiros passos no país!
+            </div>
+          </div>
+        </div>
+
+        <!-- FASE 3 -->
+        <div id="stage3" class="time-stage-content">
+          <div class="stage-header">
+            <span class="stage-badge" style="background: var(--c-blue);">Fase 3</span>
+            <h3>Integração (Mesmo Prédio, Salas Separadas)</h3>
+          </div>
+          <div class="stage-body">
+            <p>Entre as décadas de 1970 e 1990, os alunos especiais passaram a frequentar a mesma escola que os outros, mas ficavam presos em "salas especiais" separadas e com tarefas diferentes.</p>
+            <div class="stage-fun-fact">
+              🔍 O Desafio: A escola continuava sem se adaptar; esperava-se apenas que o aluno tentasse "se encaixar" do jeito dele.
+            </div>
+          </div>
+        </div>
+
+        <!-- FASE 4 -->
+        <div id="stage4" class="time-stage-content">
+          <div class="stage-header">
+            <span class="stage-badge" style="background: var(--c-green);">Fase 4</span>
+            <h3>Inclusão Verdadeira (Todos na Mesma Sala!)</h3>
+          </div>
+          <div class="stage-body">
+            <p>É o modelo moderno que buscamos hoje! Todos estudam juntos na mesma turma. A escola passa por transformações para oferecer rampas, materiais interativos e o Atendimento Educacional Especializado (AEE).</p>
+            <div class="stage-fun-fact">
+              🌟 Hoje: A meta é transformar o ambiente para que ninguém fique para trás!
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEIS E CONQUISTAS -->
+  <section class="leis-section" id="leis">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>📜 As Grandes Leis do Brasil</h2>
+        <p>A linha do tempo das conquistas legais que garantem esse direito!</p>
+      </div>
+
+      <div class="laws-grid">
+        <div class="law-card">
+          <span class="law-year-tag">1988</span>
+          <h4>Constituição Federal</h4>
+          <p>Garante que a educação é um direito de TODOS os brasileiros, sem preconceito de qualquer tipo.</p>
+        </div>
+        <div class="law-card">
+          <span class="law-year-tag">1996</span>
+          <h4>LDB (Lei de Diretrizes)</h4>
+          <p>Determina que o ensino para alunos com deficiência deve ser feito preferencialmente na rede regular.</p>
+        </div>
+        <div class="law-card">
+          <span class="law-year-tag">2011</span>
+          <h4>Decreto do AEE</h4>
+          <p>Garante o Atendimento Educacional Especializado e dobra os recursos para escolas inclusivas.</p>
+        </div>
+        <div class="law-card">
+          <span class="law-year-tag">2012</span>
+          <h4>Lei do Autismo</h4>
+          <p>Protege os direitos das pessoas com Transtorno do Espectro Autista e proíbe recusa de matrículas.</p>
+        </div>
+        <div class="law-card">
+          <span class="law-year-tag">2015</span>
+          <h4>Lei Brasileira de Inclusão</h4>
+          <p>Consolida que negar a matrícula de um estudante com deficiência é CRIME punível por lei.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTO EM NÚMEROS -->
+  <section class="stats-section" id="numeros">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>📊 A Inclusão em Números no Brasil</h2>
+        <p>Dados reais extraídos do Censo Escolar que mostram o progresso e os desafios!</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-number">+112%</div>
+          <p>Crescimento das matrículas de alunos com deficiência nas escolas regulares (de 2005 a 2011)!</p>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-number">-48%</div>
+          <p>Queda nas matrículas em escolas totalmente isoladas ou segregadas no mesmo período.</p>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-number">37%</div>
+          <p>Alunos com deficiência intelectual ainda estavam fora da escola em 2010 — nosso desafio atual!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS QUE TODO MUNDO JÁ SE FEZ (FAQ) -->
+  <section class="faq-section" id="faq">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>❓ Perguntas que Todo Mundo Já Se Fez!</h2>
+        <p>Clique em qualquer pergunta para revelar a resposta direta e simples:</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Integração e Inclusão são a mesma coisa?</span>
+            <div class="faq-icon-btn">+</div>
+          </div>
+          <div class="faq-answer">
+            Não! Na <strong>integração</strong>, o aluno estuda em uma sala separada e a escola não se adapta. Na <strong>inclusão</strong>, todos estudam juntos e a escola faz todas as mudanças necessárias!
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>O que significa AEE?</span>
+            <div class="faq-icon-btn">+</div>
+          </div>
+          <div class="faq-answer">
+            Significa <strong>Atendimento Educacional Especializado</strong>. É um apoio extra dado em Salas de Recursos Multifuncionais para ajudar o aluno no contra-turno das aulas regulares.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>A escola particular pode cobrar taxa extra?</span>
+            <div class="faq-icon-btn">+</div>
+          </div>
+          <div class="faq-answer">
+            <strong>Não!</strong> A Lei Brasileira de Inclusão proíbe expressamente a cobrança de valores adicionais nas mensalidades para alunos com deficiência.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Uma escola pode recusar a matrícula?</span>
+            <div class="faq-icon-btn">+</div>
+          </div>
+          <div class="faq-answer">
+            <strong>Nunca!</strong> Recusar a matrícula de um estudante por ter deficiência é considerado crime no Brasil, com punição que pode gerar até prisão do responsável.
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Só ter a vaga na escola garante o aprendizado?</span>
+            <div class="faq-icon-btn">+</div>
+          </div>
+          <div class="faq-answer">
+            Não basta apenas estar presente na sala de aula. É preciso ter material adaptado, apoio pedagógico e professores preparados para que haja aprendizado real!
+          </div>
+        </div>
+
+        <div class="faq-card" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Qual é o maior desafio atual da inclusão?</span>
+            <div class="faq-icon-btn">+</div>
+          </div>
+          <div class="faq-answer">
+            Além da estrutura física, é a formação continuada de professores e a criação de uma cultura de parceria forte entre a escola, o governo e as famílias.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MURAL DE REFLEXÕES INTERATIVO (STYLE PADLET) -->
+  <section class="mural-section" id="mural">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>📌 Mural de Reflexões Interativo</h2>
+        <p>Deixe sua mensagem sobre o que significa uma Escola Inclusiva para você!</p>
+      </div>
+
+      <div class="mural-container">
+        <form class="mural-form" id="muralForm">
+          <input type="text" id="muralInput" placeholder="Digite uma frase reflexiva (Ex: Inclusão é respeitar o tempo de cada um!)..." maxlength="100" required>
+          
+          <div class="color-picker">
+            <span>Cor:</span>
+            <div class="color-dot selected" style="background: #FFE000;" onclick="selectColor(this, '#FFE000')"></div>
+            <div class="color-dot" style="background: #E8F8EA;" onclick="selectColor(this, '#E8F8EA')"></div>
+            <div class="color-dot" style="background: #EBF3FF;" onclick="selectColor(this, '#EBF3FF')"></div>
+            <div class="color-dot" style="background: #FFE8E5;" onclick="selectColor(this, '#FFE8E5')"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="padding: 12px 24px;">📍 Prender Post-it</button>
+        </form>
+
+        <div class="postits-grid" id="postitsGrid">
+          <div class="postit" style="background: #FFE000; --r: -2deg;">
+            <div class="postit-tag">Exemplo</div>
+            "Inclusão não é sobre deixar entrar, é sobre acolher com respeito!"
+          </div>
+          <div class="postit" style="background: #E8F8EA; --r: 2deg;">
+            <div class="postit-tag">Exemplo</div>
+            "Escola legal é a escola onde todo mundo aprende junto e faz amigos."
+          </div>
+          <div class="postit" style="background: #FFE8E5; --r: -1.5deg;">
+            <div class="postit-tag">Exemplo</div>
+            "Aprender no seu próprio ritmo é um direito de qualquer estudante!"
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: QUIZ INTERATIVO GAMIFICADO -->
+  <style>
+    /* (observe: estilos principais do quiz já foram adicionados ao <head>; este bloco serve apenas caso queira regras locais) */
+  </style>
+
+  <section class="quiz-section" id="quiz">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>🎮 Quiz Desafio: Mestre da Inclusão!</h2>
+        <p>Teste seus conhecimentos sobre o tema e veja se você já está afiado nos direitos e conceitos!</p>
+      </div>
+
+      <div class="quiz-card">
+        <!-- Container das Perguntas -->
+        <div id="quizQuestionBox">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgress"></div>
+          </div>
+
+          <div class="quiz-meta">
+            <span class="quiz-step-tag" id="quizStepTag">Pergunta 1 de 5</span>
+            <span class="quiz-score-live" id="quizScoreLive">Pontos: 0</span>
+          </div>
+
+          <h3 class="quiz-question-title" id="quizQuestionText">Carregando pergunta...</h3>
+
+          <div class="quiz-options" id="quizOptions">
+            <!-- Opções geradas via JS -->
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="btnNextQuestion" style="display: none;" onclick="nextQuestion()">Próxima Pergunta ➔</button>
+          </div>
+        </div>
+
+        <!-- Tela do Resultado Final -->
+        <div class="quiz-results" id="quizResults">
+          <div class="quiz-results-icon" id="resultsIcon">🏆</div>
+          <h3 id="resultsTitle">Parabéns!</h3>
+          <p id="resultsSubtitle" style="font-size: 1.15rem; color: #555; font-weight: 600;">Você concluiu o Quiz da Escola Inclusiva!</p>
+          <div>
+            <span class="quiz-score-badge" id="finalScoreBadge">0 de 5 acertos</span>
+          </div>
+          <p id="resultsFeedbackText" style="font-size: 1.05rem; color: #444; max-width: 500px; margin: 0 auto 24px; line-height: 1.6;"></p>
+          <button class="btn btn-secondary" onclick="restartQuiz()">🔄 Tentar Novamente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL GENÉRICO PARA INTERAÇÕES -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle" style="color: var(--c-blue); font-size: 1.6rem; margin-bottom: 12px;"></h3>
+    <p id="modalBody" style="font-size: 1.05rem; color: #444; line-height: 1.6;"></p>
+    <button class="btn btn-secondary" onclick="closeModal()" style="margin-top: 16px; width: 100%; justify-content: center;">Entendi!</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div>
+      <h4 style="font-size: 1.2rem;">Projeto Integrador - Caminhos para uma Escola Inclusiva</h4>
+      <p>Desenvolvido para criar conscientização e promover o aprendizado interativo sobre a Inclusão no Brasil.</p>
+    </div>
+    <div>
+      <p style="font-size: 0.85rem; opacity: 0.8;">Baseado no artigo científico "Caminhos da Educação Inclusiva no Brasil" (2025) e dados do Censo Escolar/MEC.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu Mobile
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
+  });
+
+  // Linha do Tempo Alternável
+  function showStage(stageId, btnElement) {
+    document.querySelectorAll('.time-stage-content').forEach(stage => {
+      stage.classList.remove('active');
+    });
+    document.querySelectorAll('.t-step-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    document.getElementById(stageId).classList.add('active');
+    btnElement.classList.add('active');
+  }
+
+  // Accordion FAQ
+  function toggleFaq(card) {
+    const isActive = card.classList.contains('active');
+    document.querySelectorAll('.faq-card').forEach(c => c.classList.remove('active'));
+    if (!isActive) {
+      card.classList.add('active');
+    }
+  }
+
+  // Modal System
+  function openModal(title, text) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalBody').innerText = text;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  // Mural Post-its
+  let selectedPostitColor = '#FFE000';
+  function selectColor(dotEl, color) {
+    document.querySelectorAll('.color-dot').forEach(dot => dot.classList.remove('selected'));
+    dotEl.classList.add('selected');
+    selectedPostitColor = color;
+  }
+
+  const muralForm = document.getElementById('muralForm');
+  const muralInput = document.getElementById('muralInput');
+  const postitsGrid = document.getElementById('postitsGrid');
+
+  muralForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = muralInput.value.trim();
+    if (!text) return;
+
+    const rotDeg = (Math.random() * 6 - 3).toFixed(1);
+    const postit = document.createElement('div');
+    postit.className = 'postit';
+    postit.style.background = selectedPostitColor;
+    postit.style.setProperty('--r', rotDeg + 'deg');
+    
+    postit.innerHTML = `
+      <div class="postit-tag">Sua Reflexão</div>
+      "${text}"
+    `;
+
+    postitsGrid.prepend(postit);
+    muralInput.value = '';
+  });
+
+  /* ==============================================
+     LOGICA DO QUIZ INTERATIVO
+  ============================================== */
+  const quizData = [
+    {
+      question: "O que define verdadeiramente o conceito de Educação Inclusiva?",
+      options: [
+        "A) Criar turmas separadas exclusivamente para alunos com deficiência.",
+        "B) Acolher TODOS os estudantes na mesma sala regular, adaptando a escola às suas necessidades.",
+        "C) Matricular o aluno, mas exigir que ele acompanhe a turma sem adaptação do ensino.",
+        "D) Permitir a presença do aluno apenas em atividades recreativas ou comemorações."
+      ],
+      correctIndex: 1,
+      explanation: "A Educação Inclusiva garante que todos os estudantes aprendam juntos na mesma sala regular, exigindo que a escola se transforme para atender a cada perfil!"
+    },
+    {
+      question: "Segundo a Lei Brasileira de Inclusão (LBI - 2015), o que ocorre se uma escola recusar a matrícula de um aluno por causa de sua deficiência?",
+      options: [
+        "A) A escola recebe apenas uma advertência verbal simples.",
+        "B) A escola tem direito legal de recusar caso afirme não ter vagas preparadas.",
+        "C) É considerado CRIME punível com reclusão e multa para o responsável.",
+        "D) A escola precisa apenas indicar outra instituição para o aluno se matricular."
+      ],
+      correctIndex: 2,
+      explanation: "Recusar ou procrastinar a matrícula de um aluno com deficiência é CRIME inafiançável previsto no Art. 88 da LBI!"
+    },
+    {
+      question: "O que significa a sigla AEE na estrutura da Educação Inclusiva?",
+      options: [
+        "A) Avaliação Escolar Específica.",
+        "B) Atendimento Educacional Especializado.",
+        "C) Acompanhamento Exclusivo de Ensino.",
+        "D) Adaptação Estrutural de Escolas."
+      ],
+      correctIndex: 1,
+      explanation: "O AEE (Atendimento Educacional Especializado) oferece recursos pedagógicos e acessibilidade complementar nas Salas de Recursos Multifuncionais no contra-turno escolar."
+    },
+    {
+      question: "Na evolução histórica da educação, qual era a principal característica da fase de INTEGRAÇÃO (1970 - 1990)?",
+      options: [
+        "A) O isolamento total das pessoas com deficiência dentro de suas casas.",
+        "B) A presença dos alunos no mesmo prédio, mas em 'salas especiais' separadas e isoladas.",
+        "C) A criação de rampas de acesso e contratação de intérpretes de Libras em todas as salas.",
+        "D) A frequência de todos os alunos na mesma sala de aula regular com apoio do AEE."
+      ],
+      correctIndex: 1,
+      explanation: "Na fase de Integração, os alunos frequentavam o mesmo prédio escolar, porém ficavam segregados em salas especiais e a escola não se adaptava às suas necessidades."
+    },
+    {
+      question: "Uma escola particular pode cobrar taxa extra ou valor adicional na mensalidade para matricular um aluno com deficiência?",
+      options: [
+        "A) Sim, desde que o valor seja aprovado em reunião de pais.",
+        "B) Sim, caso seja necessário contratar um segundo professor para a sala.",
+        "C) NÃO! A Lei de Inclusão proíbe expressamente qualquer taxa extra ou mensalidade diferenciada.",
+        "D) Apenas se o aluno necessitar de transporte adaptado da própria instituição."
+      ],
+      correctIndex: 2,
+      explanation: "A Lei Brasileira de Inclusão proíbe expressamente qualquer cobrança de taxas adicionais para adaptações curriculares, suporte pedagógico ou materiais adaptados!"
+    }
+  ];
+
+  let currentQuestionIndex = 0;
+  let currentScore = 0;
+  let questionAnswered = false;
+
+  const quizQuestionText = document.getElementById('quizQuestionText');
+  const quizOptions = document.getElementById('quizOptions');
+  const quizStepTag = document.getElementById('quizStepTag');
+  const quizScoreLive = document.getElementById('quizScoreLive');
+  const quizProgress = document.getElementById('quizProgress');
+  const quizFeedback = document.getElementById('quizFeedback');
+  const btnNextQuestion = document.getElementById('btnNextQuestion');
+  const quizQuestionBox = document.getElementById('quizQuestionBox');
+  const quizResults = document.getElementById('quizResults');
+
+  function renderQuestion() {
+    questionAnswered = false;
+    btnNextQuestion.style.display = 'none';
+    quizFeedback.className = 'quiz-feedback';
+    quizFeedback.innerText = '';
+
+    const currentQ = quizData[currentQuestionIndex];
+    quizQuestionText.innerText = `${currentQuestionIndex + 1}. ${currentQ.question}`;
+    
+    const progressPercent = ((currentQuestionIndex) / quizData.length) * 100;
+    quizProgress.style.width = `${progressPercent}%`;
+    quizStepTag.innerText = `Pergunta ${currentQuestionIndex + 1} de ${quizData.length}`;
+    quizScoreLive.innerText = `Pontos: ${currentScore}`;
+
+    quizOptions.innerHTML = '';
+    currentQ.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = optText;
+      btn.onclick = () => selectQuizOption(idx);
+      quizOptions.appendChild(btn);
+    });
+  }
+
+  function selectQuizOption(selectedIndex) {
+    if (questionAnswered) return;
+    questionAnswered = true;
+
+    const currentQ = quizData[currentQuestionIndex];
+    const optionButtons = quizOptions.querySelectorAll('.quiz-option');
+
+    optionButtons.forEach((btn, idx) => {
+      btn.classList.add('disabled');
+      if (idx === currentQ.correctIndex) {
+        btn.classList.add('correct');
+      }
+    });
+
+    if (selectedIndex === currentQ.correctIndex) {
+      currentScore++;
+      quizScoreLive.innerText = `Pontos: ${currentScore}`;
+      quizFeedback.className = 'quiz-feedback show success';
+      quizFeedback.innerHTML = `<strong>✨ Resposta Correta!</strong><br>${currentQ.explanation}`;
+    } else {
+      optionButtons[selectedIndex].classList.add('incorrect');
+      quizFeedback.className = 'quiz-feedback show error';
+      quizFeedback.innerHTML = `<strong>❌ Que pena, você errou!</strong><br>${currentQ.explanation}`;
+    }
+
+    if (currentQuestionIndex < quizData.length - 1) {
+      btnNextQuestion.innerText = "Próxima Pergunta ➔";
+    } else {
+      btnNextQuestion.innerText = "Ver Resultado Final 🏆";
+    }
+    btnNextQuestion.style.display = 'inline-flex';
+  }
+
+  function nextQuestion() {
+    if (currentQuestionIndex < quizData.length - 1) {
+      currentQuestionIndex++;
+      renderQuestion();
+    } else {
+      showQuizResults();
+    }
+  }
+
+  function showQuizResults() {
+    quizProgress.style.width = '100%';
+    quizQuestionBox.style.display = 'none';
+    quizResults.classList.add('show');
+
+    document.getElementById('finalScoreBadge').innerText = `${currentScore} de ${quizData.length} acertos!`;
+
+    const resultsIcon = document.getElementById('resultsIcon');
+    const resultsTitle = document.getElementById('resultsTitle');
+    const resultsFeedbackText = document.getElementById('resultsFeedbackText');
+
+    if (currentScore === quizData.length) {
+      resultsIcon.innerText = "🌟🏆🌟";
+      resultsTitle.innerText = "Mestre da Educação Inclusiva!";
+      resultsFeedbackText.innerText = "Impressionante! Você domina todos os conceitos, legislações e conquistas históricas do tema no Brasil. Continue espalhando essa ideia!";
+    } else if (currentScore >= 3) {
+      resultsIcon.innerText = "👏🎉";
+      resultsTitle.innerText = "Muito Bem!";
+      resultsFeedbackText.innerText = "Você demonstrou um ótimo conhecimento sobre os caminhos da educação inclusiva! Com mais uma leitura do mural e da linha do tempo, você gabarita!";
+    } else {
+      resultsIcon.innerText = "📚💡";
+      resultsTitle.innerText = "Valeu a Tentativa!";
+      resultsFeedbackText.innerText = "Você está no caminho certo! Aproveite para rever a Linha do Tempo e a seção de Leis do nosso Padlet para tirar de letra no próximo desafio.";
+    }
+  }
+
+  function restartQuiz() {
+    currentQuestionIndex = 0;
+    currentScore = 0;
+    quizResults.classList.remove('show');
+    quizQuestionBox.style.display = 'block';
+    renderQuestion();
+  }
+
+  // Inicializar o Quiz ao carregar a página
+  renderQuestion();
+</script>
+
+</body>
+</html>
